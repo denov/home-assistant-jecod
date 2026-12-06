@@ -1,0 +1,546 @@
+set_pump_manual:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    mode:
+      selector:
+        select:
+          translation_key: pump_mode
+          options:
+            - classic
+            - sine
+            - constant
+            - random
+            - cross_flow
+    flow:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    frequency:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    master:
+      default: false
+      selector:
+        boolean:
+
+set_pump_slave:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    flow:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+start_pump_program:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    master:
+      default: false
+      selector:
+        boolean:
+
+feed_pump:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    minutes:
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+          mode: box
+
+set_pump_schedule:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    slots:
+      required: true
+      example: |
+        - {start: "08:00", end: "12:00", mode: random, flow: 60, frequency: 50}
+        - {start: "18:00", end: "18:30", mode: feed, feed_minutes: 10}
+      selector:
+        object:
+
+set_light_levels:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    all:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    sapphire_blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    purple:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    uv:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    cool_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    red:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    green:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    warm_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    moonlight:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+set_light_colour_temperature:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    kelvin:
+      selector:
+        number:
+          min: 8000
+          max: 23000
+          step: 100
+          unit_of_measurement: K
+          mode: slider
+    power:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+pause_light:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    minutes:
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: min
+          mode: box
+
+set_light_easy_setup:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    sunrise:
+      example: "07:00"
+      selector:
+        time:
+    sunset:
+      example: "19:00"
+      selector:
+        time:
+    ramp:
+      selector:
+        number:
+          min: 0
+          max: 720
+          unit_of_measurement: min
+          mode: box
+    blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    sapphire_blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    purple:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    uv:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    cool_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    red:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    green:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    warm_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    moonlight:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+set_light_program:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    points:
+      required: true
+      example: |
+        - {time: "09:00", blue: 30, uv: 10}
+        - {time: "13:00", blue: 80, sapphire_blue: 60, uv: 40, cool_white: 30}
+        - {time: "17:00", kelvin: 12000, power: 40}
+      selector:
+        object:
+    run:
+      default: true
+      selector:
+        boolean:
+
+add_light_point:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    time:
+      required: true
+      example: "12:00"
+      selector:
+        time:
+    blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    sapphire_blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    purple:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    uv:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    cool_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    red:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    green:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    warm_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    kelvin:
+      selector:
+        number:
+          min: 8000
+          max: 23000
+          step: 100
+          unit_of_measurement: K
+          mode: slider
+    power:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    run:
+      default: true
+      selector:
+        boolean:
+
+remove_light_point:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    time:
+      required: true
+      example: "12:00"
+      selector:
+        time:
+    run:
+      default: true
+      selector:
+        boolean:
+
+apply_light_preset:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    preset:
+      required: true
+      selector:
+        select:
+          translation_key: preset
+          options:
+            - sps
+            - lps
+            - mixed
+    blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    sapphire_blue:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    purple:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    uv:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    cool_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    red:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    green:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    warm_white:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    moonlight:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+set_light_clouds:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: true
+    periods:
+      required: true
+      example: |
+        - {start: "11:00", end: "12:00", weather: cloudy}
+        - {start: "15:00", end: "15:30", weather: overcast}
+      selector:
+        object:
+    enabled:
+      selector:
+        boolean:
+
+preview_light_program:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jecod
+          multiple: false
+    time:
+      required: true
+      example: "12:00"
+      selector:
+        time:

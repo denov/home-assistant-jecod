@@ -1,0 +1,638 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "title": "Jecod device found",
+        "description": "Set up {name} ({address})?"
+      },
+      "user": {
+        "title": "Choose a Jecod device",
+        "data": {
+          "address": "Device"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This device is already set up.",
+      "all_configured": "Every Jecod device in Bluetooth range is already set up.",
+      "no_devices_found": "No Jecod pump or light found in Bluetooth range. Check it's powered and that a Bluetooth adapter or proxy is near it.",
+      "not_supported": "This Gizwits device isn't a Jecod pump or light this integration knows.",
+      "no_scan_response": "The device didn't answer an active Bluetooth scan in time. Move a Bluetooth proxy closer and try again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bluetooth connection",
+        "description": "The device takes one Bluetooth connection at a time. Home Assistant normally lets go of it after 15 seconds idle, so the Jecod app can connect between polls.",
+        "data": {
+          "stay_connected": "Stay connected"
+        },
+        "data_description": {
+          "stay_connected": "Hold the connection instead. Commands then take under a second instead of about three, but the Jecod app can't reach the device over Bluetooth, and the connection keeps one of the Bluetooth proxy's connection slots (3 by default)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "name": "Set clock"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
+      },
+      "play_show": {
+        "name": "Play light show"
+      },
+      "stop_show": {
+        "name": "Stop light show"
+      }
+    },
+    "number": {
+      "flow": {
+        "name": "Flow"
+      },
+      "frequency": {
+        "name": "Wave frequency"
+      },
+      "feed_minutes": {
+        "name": "Feed pause"
+      },
+      "channel_blue": {
+        "name": "Blue"
+      },
+      "channel_sapphire_blue": {
+        "name": "Sapphire blue"
+      },
+      "channel_purple": {
+        "name": "Purple"
+      },
+      "channel_uv": {
+        "name": "UV"
+      },
+      "channel_cool_white": {
+        "name": "Cool white"
+      },
+      "channel_red": {
+        "name": "Red"
+      },
+      "channel_green": {
+        "name": "Green"
+      },
+      "channel_warm_white": {
+        "name": "Warm white"
+      },
+      "channel_moonlight": {
+        "name": "Moonlight"
+      },
+      "colour_temperature": {
+        "name": "Colour temperature"
+      },
+      "colour_power": {
+        "name": "Colour temperature power"
+      },
+      "moonlight_level": {
+        "name": "Night moonlight level"
+      },
+      "moon_cycle_start": {
+        "name": "Moon cycle start brightness"
+      },
+      "acclimation_days": {
+        "name": "Acclimation days"
+      },
+      "acclimation_start": {
+        "name": "Acclimation start brightness"
+      },
+      "pause_duration": {
+        "name": "Pause duration"
+      }
+    },
+    "select": {
+      "pattern": {
+        "name": "Wave pattern",
+        "state": {
+          "classic": "Classic (M1)",
+          "sine": "Sine (M2)",
+          "constant": "Constant (M3)",
+          "random": "Random (M4)",
+          "cross_flow": "Classic cross-flow (M5)"
+        }
+      },
+      "linkage": {
+        "name": "Linkage",
+        "state": {
+          "independent": "Independent",
+          "master": "Master",
+          "slave": "Slave"
+        }
+      },
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "manual": "Manual",
+          "schedule": "Schedule",
+          "paused": "Paused"
+        }
+      }
+    },
+    "sensor": {
+      "activity": {
+        "name": "Activity",
+        "state": {
+          "off": "Off",
+          "feed": "Feeding",
+          "stop": "Stopped (between slots)",
+          "classic": "Classic (M1)",
+          "sine": "Sine (M2)",
+          "constant": "Constant (M3)",
+          "random": "Random (M4)",
+          "cross_flow": "Classic cross-flow (M5)"
+        }
+      },
+      "current_flow": {
+        "name": "Current flow"
+      },
+      "fault": {
+        "name": "Fault",
+        "state": {
+          "ok": "OK",
+          "er01": "Er01: overcurrent",
+          "er03": "Er03: no load",
+          "er04": "Er04: locked rotor",
+          "er05": "Er05: undervoltage",
+          "over_temperature": "Over temperature",
+          "overvoltage": "Overvoltage",
+          "uart": "Controller link lost",
+          "unknown": "Unknown"
+        }
+      },
+      "schedule": {
+        "name": "Schedule slots"
+      },
+      "program": {
+        "name": "Program points"
+      },
+      "light_fault": {
+        "name": "Fault",
+        "state": {
+          "ok": "OK",
+          "over_temperature": "Over temperature",
+          "over_current": "Overcurrent",
+          "fan": "Fan fault",
+          "uart": "Driver link lost"
+        }
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      },
+      "feed": {
+        "name": "Feed pause"
+      },
+      "program": {
+        "name": "Program"
+      },
+      "clouds": {
+        "name": "Clouds"
+      },
+      "moonlight": {
+        "name": "Night moonlight"
+      },
+      "moon_cycle": {
+        "name": "Moon cycle"
+      },
+      "acclimation": {
+        "name": "Acclimation"
+      }
+    }
+  },
+  "selector": {
+    "pump_mode": {
+      "options": {
+        "classic": "Classic (M1)",
+        "sine": "Sine (M2)",
+        "constant": "Constant (M3)",
+        "random": "Random (M4)",
+        "cross_flow": "Classic cross-flow (M5)"
+      }
+    },
+    "preset": {
+      "options": {
+        "sps": "SPS",
+        "lps": "LPS",
+        "mixed": "SPS/LPS mixed"
+      }
+    }
+  },
+  "services": {
+    "set_pump_manual": {
+      "name": "Run pump manually",
+      "description": "Runs a wave pattern by hand (the app's Manual), leaving program, feed and slave mode. Unset values keep their current setting.",
+      "fields": {
+        "device_id": {
+          "name": "Pump",
+          "description": "The Jecod wavemaker(s) to act on."
+        },
+        "mode": {
+          "name": "Pattern",
+          "description": "The wave pattern, numbered M1-M5 as on the pump's controller."
+        },
+        "flow": {
+          "name": "Flow",
+          "description": "Flow in percent."
+        },
+        "frequency": {
+          "name": "Frequency",
+          "description": "The app's \"frequency\", 0-100. It sets the length of each wave: a higher value gives slower, longer waves (and stronger pulses in classic)."
+        },
+        "master": {
+          "name": "As master",
+          "description": "Lead pumps linked to this one as slaves."
+        }
+      }
+    },
+    "set_pump_slave": {
+      "name": "Make pump a slave",
+      "description": "Follows a master pump's pattern (the app's Linkage > Slave); only the flow is its own.",
+      "fields": {
+        "device_id": {
+          "name": "Pump",
+          "description": "The Jecod wavemaker(s) to act on."
+        },
+        "flow": {
+          "name": "Flow",
+          "description": "This pump's flow in percent. Unset keeps it."
+        }
+      }
+    },
+    "start_pump_program": {
+      "name": "Start pump program",
+      "description": "Follows the pump's 24-hour schedule (the app's Program), from the slot Home Assistant's clock is in now.",
+      "fields": {
+        "device_id": {
+          "name": "Pump",
+          "description": "The Jecod wavemaker(s) to act on."
+        },
+        "master": {
+          "name": "As master",
+          "description": "Lead pumps linked to this one as slaves."
+        }
+      }
+    },
+    "feed_pump": {
+      "name": "Feed pause",
+      "description": "Stops the pump for feeding, then it goes back to what it was doing.",
+      "fields": {
+        "device_id": {
+          "name": "Pump",
+          "description": "The Jecod wavemaker(s) to act on."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long, 1-60 minutes. Unset uses the pump's Feed pause setting."
+        }
+      }
+    },
+    "set_pump_schedule": {
+      "name": "Set pump schedule",
+      "description": "Replaces the pump's program: up to 48 slots, each with start and end times and a pattern (or a feed pause). Gaps between slots stop the pump. The Schedule slots sensor shows the current one in this format.",
+      "fields": {
+        "device_id": {
+          "name": "Pump",
+          "description": "The Jecod wavemaker(s) to act on."
+        },
+        "slots": {
+          "name": "Slots",
+          "description": "A list of {start, end, mode (classic, sine, constant, random or cross_flow), flow, frequency}, or for feed {start, end, mode: feed, feed_minutes}. An end of 00:00 means midnight."
+        }
+      }
+    },
+    "set_light_levels": {
+      "name": "Set light levels",
+      "description": "Switches the light to manual with these channel levels. Unset channels keep their level.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "all": {
+          "name": "All colours",
+          "description": "Every colour channel (not moonlight) at this level, in percent; the channels given override it."
+        },
+        "blue": {
+          "name": "Blue",
+          "description": "Blue level, in percent."
+        },
+        "sapphire_blue": {
+          "name": "Sapphire blue",
+          "description": "Sapphire blue level, in percent."
+        },
+        "purple": {
+          "name": "Purple",
+          "description": "Purple level, in percent."
+        },
+        "uv": {
+          "name": "UV",
+          "description": "UV level, in percent."
+        },
+        "cool_white": {
+          "name": "Cool white",
+          "description": "Cool white level, in percent."
+        },
+        "red": {
+          "name": "Red",
+          "description": "Red level, in percent."
+        },
+        "green": {
+          "name": "Green",
+          "description": "Green level, in percent."
+        },
+        "warm_white": {
+          "name": "Warm white",
+          "description": "Warm white level, in percent."
+        },
+        "moonlight": {
+          "name": "Moonlight",
+          "description": "Moonlight level, in percent."
+        }
+      }
+    },
+    "set_light_colour_temperature": {
+      "name": "Set light colour temperature",
+      "description": "Switches the light to manual and sets its colour by temperature, from which the light works out the channels.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "kelvin": {
+          "name": "Temperature",
+          "description": "8000-23000 K."
+        },
+        "power": {
+          "name": "Power",
+          "description": "Brightness, in percent."
+        }
+      }
+    },
+    "pause_light": {
+      "name": "Pause light",
+      "description": "Pauses the light (feeding, maintenance), after which it goes back to its mode.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long, 1-120 minutes."
+        }
+      }
+    },
+    "set_light_easy_setup": {
+      "name": "Set light easy setup",
+      "description": "The app's quick schedule: sunrise, sunset, ramp and daytime levels. The light rebuilds its program from it (four points), which drops any other points. Unset values keep their current setting.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "sunrise": {
+          "name": "Sunrise",
+          "description": "When the light starts to ramp up."
+        },
+        "sunset": {
+          "name": "Sunset",
+          "description": "When the light is fully down."
+        },
+        "ramp": {
+          "name": "Ramp",
+          "description": "Minutes to ramp up and down; at most half the day."
+        },
+        "blue": {
+          "name": "Blue",
+          "description": "Blue daytime level, in percent."
+        },
+        "sapphire_blue": {
+          "name": "Sapphire blue",
+          "description": "Sapphire blue daytime level, in percent."
+        },
+        "purple": {
+          "name": "Purple",
+          "description": "Purple daytime level, in percent."
+        },
+        "uv": {
+          "name": "UV",
+          "description": "UV daytime level, in percent."
+        },
+        "cool_white": {
+          "name": "Cool white",
+          "description": "Cool white daytime level, in percent."
+        },
+        "red": {
+          "name": "Red",
+          "description": "Red daytime level, in percent."
+        },
+        "green": {
+          "name": "Green",
+          "description": "Green daytime level, in percent."
+        },
+        "warm_white": {
+          "name": "Warm white",
+          "description": "Warm white daytime level, in percent."
+        },
+        "moonlight": {
+          "name": "Moonlight",
+          "description": "Moonlight daytime level, in percent."
+        }
+      }
+    },
+    "set_light_program": {
+      "name": "Set light program",
+      "description": "Replaces the light's program: up to 24 points, between which the light fades. The Program points sensor shows the current one in this format.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "points": {
+          "name": "Points",
+          "description": "A list of {time, blue, sapphire_blue, purple, uv, cool_white, red, green, warm_white} (unset channels are 0), or {time, kelvin, power} for a colour-temperature point."
+        },
+        "run": {
+          "name": "Keep the schedule running",
+          "description": "The light only takes program changes while it runs its schedule, so it's started for the change. Off: a light that was in manual goes back to manual with the levels it had."
+        }
+      }
+    },
+    "add_light_point": {
+      "name": "Add light program point",
+      "description": "Adds a point to the program, or replaces the one at the same time, as the app does: it has to lie between sunrise and sunset. Give channel levels, or kelvin and power.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When."
+        },
+        "blue": {
+          "name": "Blue",
+          "description": "Blue level at this point, in percent."
+        },
+        "sapphire_blue": {
+          "name": "Sapphire blue",
+          "description": "Sapphire blue level at this point, in percent."
+        },
+        "purple": {
+          "name": "Purple",
+          "description": "Purple level at this point, in percent."
+        },
+        "uv": {
+          "name": "UV",
+          "description": "UV level at this point, in percent."
+        },
+        "cool_white": {
+          "name": "Cool white",
+          "description": "Cool white level at this point, in percent."
+        },
+        "red": {
+          "name": "Red",
+          "description": "Red level at this point, in percent."
+        },
+        "green": {
+          "name": "Green",
+          "description": "Green level at this point, in percent."
+        },
+        "warm_white": {
+          "name": "Warm white",
+          "description": "Warm white level at this point, in percent."
+        },
+        "kelvin": {
+          "name": "Temperature",
+          "description": "For a colour-temperature point: 8000-23000 K."
+        },
+        "power": {
+          "name": "Power",
+          "description": "For a colour-temperature point: brightness in percent."
+        },
+        "run": {
+          "name": "Keep the schedule running",
+          "description": "The light only takes program changes while it runs its schedule, so it's started for the change. Off: a light that was in manual goes back to manual with the levels it had."
+        }
+      }
+    },
+    "remove_light_point": {
+      "name": "Remove light program point",
+      "description": "Removes the program point at a time.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "time": {
+          "name": "Time",
+          "description": "The point's time."
+        },
+        "run": {
+          "name": "Keep the schedule running",
+          "description": "The light only takes program changes while it runs its schedule, so it's started for the change. Off: a light that was in manual goes back to manual with the levels it had."
+        }
+      }
+    },
+    "apply_light_preset": {
+      "name": "Apply light preset",
+      "description": "Applies one of the app's presets: a 06:00-18:00 day with a 3 hour ramp, plus points at 08:00, 12:00 and 16:00. Replaces any other points, and starts the schedule.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "The app's coral type presets."
+        },
+        "blue": {
+          "name": "Blue",
+          "description": "Blue daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "sapphire_blue": {
+          "name": "Sapphire blue",
+          "description": "Sapphire blue daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "purple": {
+          "name": "Purple",
+          "description": "Purple daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "uv": {
+          "name": "UV",
+          "description": "UV daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "cool_white": {
+          "name": "Cool white",
+          "description": "Cool white daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "red": {
+          "name": "Red",
+          "description": "Red daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "green": {
+          "name": "Green",
+          "description": "Green daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "warm_white": {
+          "name": "Warm white",
+          "description": "Warm white daytime level for the ramps (unset keeps the easy setup's), in percent."
+        },
+        "moonlight": {
+          "name": "Moonlight",
+          "description": "Moonlight daytime level for the ramps (unset keeps the easy setup's), in percent."
+        }
+      }
+    },
+    "set_light_clouds": {
+      "name": "Set light clouds",
+      "description": "Replaces the cloud periods (up to 12), during which the light dims as passing clouds would.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light(s) to act on."
+        },
+        "periods": {
+          "name": "Periods",
+          "description": "A list of {start, end, weather}, weather being few_clouds, cloudy or overcast."
+        },
+        "enabled": {
+          "name": "Clouds on",
+          "description": "Switch cloud mode on or off as well. Unset leaves it."
+        }
+      }
+    },
+    "preview_light_program": {
+      "name": "Preview light program",
+      "description": "What the light's program gives at a time of day, per channel (the app's schedule preview). While the schedule runs the light is asked; otherwise (the light only answers then) the levels are worked out from the program the same way, and `source` says which. Acclimation isn't applied.",
+      "fields": {
+        "device_id": {
+          "name": "Light",
+          "description": "The Jecod coral light to ask."
+        },
+        "time": {
+          "name": "Time",
+          "description": "The time of day."
+        }
+      }
+    }
+  }
+}

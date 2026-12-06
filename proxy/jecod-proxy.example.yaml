@@ -1,0 +1,49 @@
+esphome:
+  name: jecod-proxy
+  friendly_name: Jecod Proxy
+  min_version: 2025.8.0
+
+esp32:
+  variant: esp32  # your board
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      # Each GATT notification is its own API message. With the default 5760-byte send buffer
+      # (~16 queued TCP segments) a 21-chunk Gizwits status frame overruns it and the proxy
+      # drops chunks ("Failed to send notify data response").
+      CONFIG_LWIP_TCP_SND_BUF_DEFAULT: "17280"
+
+logger:
+  level: INFO          # DEBUG logs every advert and can stall the loop while notifications pour in
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    encryption:           # uses the api key; plaintext uploads to this port are refused
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Jecod Proxy Fallback"
+    # Required: while this hotspot is up, its captive portal changes the WiFi settings and
+    # takes firmware uploads (/update) with no other password.
+    password: !secret fallback_password
+
+captive_portal:
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+
+bluetooth_proxy:
+  active: true
+
+button:
+  - platform: restart
+    name: Restart
+  - platform: safe_mode
+    name: Safe Mode Boot

@@ -1,0 +1,36 @@
+name: "Validation And Formatting"
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+permissions:
+  contents: read
+jobs:
+  hacs:
+    runs-on: "ubuntu-latest"
+    name: HACS
+    steps:
+      - name: Check out the repository
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"  # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: HACS validation
+        uses: "hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa"  # main, 2026-12
+        with:
+          category: "integration"
+
+  hassfest:
+    runs-on: "ubuntu-latest"
+    name: Hassfest
+    steps:
+      - name: Check out the repository
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"  # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Hassfest validation
+        uses: "home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235"  # master, 2026-12
+

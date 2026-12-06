@@ -1,0 +1,51 @@
+name: Problem or unsupported device
+description: Something doesn't work, a device shows as "not supported", or it reads wrong values
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The device's diagnostics and a debug log are what usually let us fix it. See [Reporting issues](https://github.com/denov/home-assistant-jecod#reporting-issues) in the README for how to get them.
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Devices
+      description: Each device's model and model id (the product key), as its device page shows them.
+      placeholder: |
+        Wavemaker (WiFi + BLE), 54114ccdac1e41c0bb17e222887c07ba
+        Coral light (multi-channel, WiFi + BLE), b9abf138966f4c2fb444820bf5e8318c
+    validations:
+      required: true
+  - type: input
+    id: bluetooth
+    attributes:
+      label: Bluetooth
+      description: An ESPHome proxy (which board, and whether its send buffer is raised as the README shows) or a local adapter.
+      placeholder: ESPHome proxy, ESP32-S3, send buffer 17280
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: What you expected and what you see instead, e.g. a value next to what the Jecod app shows.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Diagnostics and debug log
+      description: Drag the downloaded diagnostics file and log file in here.
+    validations:
+      required: true

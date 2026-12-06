@@ -1,0 +1,12 @@
+/.venv/
+/.venv-esphome/
+/.idea/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.apk
+*.apks
+*.xapk
+captures/
+# Private notes stay out of the repo
+/private/
