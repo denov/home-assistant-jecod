@@ -314,7 +314,7 @@
         },
         "slots": {
           "name": "Slots",
-          "description": "A list of {start, end, mode (classic, sine, constant, random or cross_flow), flow, frequency}, or for feed {start, end, mode: feed, feed_minutes}. An end of 00:00 means midnight."
+          "description": "A list of slots, each with start, end, mode (classic, sine, constant, random or cross_flow), flow and frequency. A feed slot has mode feed and feed_minutes instead of flow and frequency. An end of 00:00 means midnight."
         }
       }
     },
@@ -468,7 +468,7 @@
         },
         "points": {
           "name": "Points",
-          "description": "A list of {time, blue, sapphire_blue, purple, uv, cool_white, red, green, warm_white} (unset channels are 0), or {time, kelvin, power} for a colour-temperature point."
+          "description": "A list of points, each with a time and channel levels (blue, sapphire_blue, purple, uv, cool_white, red, green, warm_white; unset channels are 0), or a time with kelvin and power for a colour-temperature point."
         },
         "run": {
           "name": "Keep the schedule running",
@@ -612,7 +612,7 @@
         },
         "periods": {
           "name": "Periods",
-          "description": "A list of {start, end, weather}, weather being few_clouds, cloudy or overcast."
+          "description": "A list of periods, each with start, end and weather (few_clouds, cloudy or overcast)."
         },
         "enabled": {
           "name": "Clouds on",

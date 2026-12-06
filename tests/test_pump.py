@@ -245,7 +245,9 @@ async def test_schedule_then_program():
     assert st.slots == slots
     assert st.program and st.slot_mode is SlotMode.RANDOM and st.slot_flow == 70
     assert st.activity is Activity.RANDOM and st.current_flow == 70
-    await pump.set_schedule([ScheduleSlot.wave(8 * 60, 20 * 60, Pattern.CROSS_FLOW, flow=50)])
+    await pump.set_schedule(
+        [ScheduleSlot.wave(8 * 60, 20 * 60, Pattern.CROSS_FLOW, flow=50)], now=datetime(2026, 12, 4, 9, 30)
+    )
     assert PumpState.from_status(SCHEMA, fake.status).activity is Activity.CROSS_FLOW
     await pump.start_program(datetime(2026, 12, 4, 21, 0))  # in a gap
     assert PumpState.from_status(SCHEMA, fake.status).activity is Activity.STOP
