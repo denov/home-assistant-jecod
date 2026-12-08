@@ -105,6 +105,12 @@ data:
 
 The light only takes program changes while it runs its schedule, so program actions start it (and restart it, so the new program takes effect at once). With `run: false` a light that was in manual goes back to manual with the levels it had.
 
+## More for your reef tank
+
+- **[Neptune Apex](https://github.com/denov/home-assistant-apex-neptune)**: your Apex controller in Home Assistant, read on your local network: probes, outputs, Trident results, dosing, feed cycles and alarms. With both installed, an automation can turn on **Feed pause** whenever an Apex feed cycle starts.
+- **[EcoTech Mobius](https://github.com/denov/home-assistant-ecotech-mobius)**: Radion lights and VorTech and Vectra pumps in Home Assistant, read locally over Bluetooth, with tank-wide Feed mode, All Off and All On.
+- **[TV Panel](https://github.com/denov/home-assistant-tv-panel)**: Home Assistant on an Android TV's home screen: live chips under the clock, and full screens for the reef tank, weather, cameras, solar, thermostats and air quality, opened from the remote, by automations or by voice.
+
 ## Requirements
 
 - Home Assistant 2026.10 or newer.
